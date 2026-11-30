@@ -1,0 +1,125 @@
+{{ define "main" }}
+  {{ $plates := .Resources.Match "plates/*" }}
+  {{ $mcpaint := .Resources.GetMatch "files/*" }}
+  {{ $plateCount := len $plates }}
+
+  <section class="works-section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ "/" | relURL }}">All</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ .Parent.RelPermalink }}">{{ .Params.category }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ .Title }}</span>
+      </nav>
+
+      <div class="detail-layout">
+        <!-- Left Multi-photo Exhibition Viewer -->
+        <div class="detail-gallery" data-gallery data-keyboard-nav>
+          <div class="detail-stage">
+            {{ if gt $plateCount 0 }}
+              {{ $firstPlate := index $plates 0 }}
+              <img
+                src="{{ $firstPlate.RelPermalink }}"
+                alt="{{ .Title }}"
+                class="slide-image"
+                data-main-img
+                data-open-lightbox
+              />
+            {{ else }}
+              <div class="stage-empty">No preview images</div>
+            {{ end }}
+
+            {{ if gt $plateCount 1 }}
+              <button type="button" class="slide-arrow prev" data-prev aria-label="Previous image">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="slide-arrow next" data-next aria-label="Next image">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            {{ end }}
+          </div>
+
+          {{ if gt $plateCount 0 }}
+            {{ $firstPlate := index $plates 0 }}
+            <div class="detail-caption-bar">
+              <span data-caption>{{ $firstPlate.Name | path.Base | replaceRE "^\\d{3}_" "" }}</span>
+              <span class="mono tabular-nums" data-counter>
+                01 / {{ printf "%02d" $plateCount }}
+              </span>
+            </div>
+          {{ end }}
+
+          {{ if gt $plateCount 1 }}
+            <div class="detail-thumbs" role="tablist" aria-label="Preview images">
+              {{ range $idx, $plate := $plates }}
+                {{ $cleanName := $plate.Name | path.Base | replaceRE "^\\d{3}_" "" }}
+                <button
+                  type="button"
+                  class="thumb-btn {{ if eq $idx 0 }}is-active{{ end }}"
+                  role="tab"
+                  aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+                  aria-label="View image {{ add $idx 1 }}"
+                  data-thumb-index="{{ $idx }}"
+                  data-src="{{ $plate.RelPermalink }}"
+                  data-caption-text="{{ $cleanName }}"
+                >
+                  <img src="{{ $plate.RelPermalink }}" alt="{{ $cleanName }}" />
+                </button>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+
+        <!-- Right Sidebar: Category, Title, File Info & Download Button -->
+        <aside class="detail-sidebar">
+          <div>
+            <div class="card-meta">
+              <a href="{{ .Parent.RelPermalink }}" class="cat-link">
+                <img
+                  class="cat-link-icon"
+                  src="{{ printf "icons/%s.svg" .Params.category | relURL }}"
+                  alt=""
+                  width="14"
+                  height="16"
+                  loading="lazy"
+                />
+                <span>{{ .Params.category }}</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <span class="mono tabular-nums">{{ $plateCount }} {{ if eq $plateCount 1 }}image{{ else }}images{{ end }}</span>
+            </div>
+            <h1 class="detail-title">{{ .Title }}</h1>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <div class="file-box">
+            <div class="file-row">
+              <span class="mono tabular-nums" style="color: var(--text-muted);">{{ path.Ext .Params.mcpaintName }}</span>
+              <span class="mono tabular-nums" style="color: var(--text-muted);">{{ .Params.mcpaintSize }}</span>
+            </div>
+            <div class="file-name">{{ .Params.mcpaintName }}</div>
+          </div>
+
+          {{ if $mcpaint }}
+            <a
+              href="{{ $mcpaint.RelPermalink }}"
+              download="{{ .Params.mcpaintName }}"
+              class="download-btn download-btn-lg"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>download</span>
+            </a>
+          {{ end }}
+        </aside>
+      </div>
+    </div>
+  </section>
+{{ end }}

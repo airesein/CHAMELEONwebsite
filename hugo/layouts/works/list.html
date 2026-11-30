@@ -1,0 +1,51 @@
+{{ define "main" }}
+  {{ $worksSection := .Site.GetPage "section" "works" }}
+  {{ $categories := slice }}
+  {{ if $worksSection }}
+    {{ $categories = $worksSection.Sections }}
+  {{ end }}
+  {{ $currentTitle := .Title }}
+  {{ $works := .RegularPagesRecursive }}
+
+  <section class="works-section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ "/" | relURL }}">All</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ .Title }}</span>
+      </nav>
+
+      <div class="section-toolbar">
+        <div class="category-tabs" role="navigation" aria-label="Filter by category">
+          <a href="{{ "/" | relURL }}" class="category-tab">All</a>
+          {{ range $categories }}
+            <a
+              href="{{ .RelPermalink }}"
+              class="category-tab {{ if eq .Title $currentTitle }}is-active{{ end }}"
+            >
+              <img
+                class="category-icon"
+                src="{{ printf "icons/%s.svg" .Title | relURL }}"
+                alt=""
+                width="18"
+                height="21"
+                loading="lazy"
+              />
+              <span>{{ .Title }}</span>
+            </a>
+          {{ end }}
+        </div>
+
+        <span class="toolbar-note tabular-nums">
+          {{ len $works }} works
+        </span>
+      </div>
+
+      <div class="works-grid">
+        {{ range $works }}
+          {{ partial "artwork-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

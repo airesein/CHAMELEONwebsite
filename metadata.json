@@ -1,0 +1,6 @@
+{
+  "name": "MECCHA CHAMELEON",
+  "description": "MECCHA CHAMELEON PAINTER",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

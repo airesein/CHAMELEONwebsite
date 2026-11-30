@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <defs>
+    <linearGradient id="mono-octo" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#92979D" />
+      <stop offset="55%" stop-color="#5B5F65" />
+      <stop offset="100%" stop-color="#292C30" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="24" rx="14.5" ry="16.5" fill="url(#mono-octo)" />
+  <path d="M 47 41
+           C 34 44, 14 47, 8 50
+           C 14 55, 34 59, 44 63
+           C 44 86, 47 112, 51 131
+           C 54 116, 57 98, 60 88
+           C 63 98, 66 116, 69 131
+           C 73 112, 76 86, 76 63
+           C 86 59, 106 55, 112 50
+           C 106 47, 86 44, 73 41
+           Q 60 39 47 41 Z" fill="url(#mono-octo)" />
+</svg>

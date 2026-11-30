@@ -1,0 +1,112 @@
+{{ $plates := .Resources.Match "plates/*" }}
+{{ $mcpaint := .Resources.GetMatch "files/*" }}
+{{ $plateCount := len $plates }}
+
+<article class="artwork-card" data-gallery>
+  <!-- Multi-photo primary exhibition stage -->
+  <div class="card-stage">
+    <a href="{{ .RelPermalink }}" class="card-main-link" aria-label="View {{ .Title }}">
+      {{ if gt $plateCount 0 }}
+        {{ $firstPlate := index $plates 0 }}
+        <img
+          src="{{ $firstPlate.RelPermalink }}"
+          alt="{{ .Title }}"
+          class="slide-image"
+          data-main-img
+          loading="lazy"
+        />
+      {{ else }}
+        <div class="stage-empty">No preview images</div>
+      {{ end }}
+    </a>
+
+    {{ if gt $plateCount 1 }}
+      <button type="button" class="slide-arrow prev" data-prev aria-label="Previous image">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="slide-arrow next" data-next aria-label="Next image">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="slide-counter tabular-nums" data-counter>
+        01 / {{ printf "%02d" $plateCount }}
+      </div>
+    {{ end }}
+  </div>
+
+  <!-- Thumbnail selector strip -->
+  {{ if gt $plateCount 1 }}
+    <div class="card-thumbs" role="tablist" aria-label="{{ .Title }} images">
+      {{ range $idx, $plate := $plates }}
+        {{ $cleanName := $plate.Name | path.Base | replaceRE "^\\d{3}_" "" }}
+        <button
+          type="button"
+          class="thumb-btn {{ if eq $idx 0 }}is-active{{ end }}"
+          role="tab"
+          aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+          aria-label="View image {{ add $idx 1 }}"
+          data-thumb-index="{{ $idx }}"
+          data-src="{{ $plate.RelPermalink }}"
+          data-caption-text="{{ $cleanName }}"
+        >
+          <img src="{{ $plate.RelPermalink }}" alt="{{ $cleanName }}" loading="lazy" />
+        </button>
+      {{ end }}
+      <span class="thumb-count tabular-nums">{{ $plateCount }} images</span>
+    </div>
+  {{ end }}
+
+  <!-- Unboxed Metadata & Direct Preset Download -->
+  <div class="card-body">
+    <div>
+      <div class="card-meta">
+        <a href="{{ .Parent.RelPermalink }}" class="cat-link">
+          <img
+            class="cat-link-icon"
+            src="{{ printf "icons/%s.svg" .Params.category | relURL }}"
+            alt=""
+            width="14"
+            height="16"
+            loading="lazy"
+          />
+          <span>{{ .Params.category }}</span>
+        </a>
+        <span aria-hidden="true">·</span>
+        <span class="mono">{{ path.Ext .Params.mcpaintName }}</span>
+        <span aria-hidden="true">·</span>
+        <span class="mono tabular-nums">{{ .Params.mcpaintSize }}</span>
+        <span aria-hidden="true">·</span>
+        <span class="mono tabular-nums">{{ $plateCount }} {{ if eq $plateCount 1 }}image{{ else }}images{{ end }}</span>
+      </div>
+
+      <h3 class="card-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h3>
+    </div>
+
+    <div class="card-actions">
+      <a href="{{ .RelPermalink }}" class="detail-link">
+        <span>View</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      {{ if $mcpaint }}
+        <a
+          href="{{ $mcpaint.RelPermalink }}"
+          download="{{ .Params.mcpaintName }}"
+          class="download-btn"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>download</span>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</article>

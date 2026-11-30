@@ -1,0 +1,11 @@
+baseURL = "/"
+relativeURLs = true
+canonifyURLs = false
+languageCode = "en-us"
+defaultContentLanguage = "en"
+title = "MECCHA CHAMELEON"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

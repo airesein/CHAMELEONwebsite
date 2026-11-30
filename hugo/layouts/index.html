@@ -1,0 +1,41 @@
+{{ define "main" }}
+  {{ $worksSection := .Site.GetPage "section" "works" }}
+  {{ $allWorks := where .Site.RegularPages "Section" "works" }}
+  {{ $categories := slice }}
+  {{ if $worksSection }}
+    {{ $categories = $worksSection.Sections }}
+  {{ end }}
+
+  <section class="works-section">
+    <div class="container">
+      <div class="section-toolbar">
+        <div class="category-tabs" role="navigation" aria-label="Filter by category">
+          <a href="{{ "/" | relURL }}" class="category-tab is-active">All</a>
+          {{ range $categories }}
+            <a href="{{ .RelPermalink }}" class="category-tab">
+              <img
+                class="category-icon"
+                src="{{ printf "icons/%s.svg" .Title | relURL }}"
+                alt=""
+                width="18"
+                height="21"
+                loading="lazy"
+              />
+              <span>{{ .Title }}</span>
+            </a>
+          {{ end }}
+        </div>
+
+        <span class="toolbar-note tabular-nums">
+          {{ len $allWorks }} works
+        </span>
+      </div>
+
+      <div class="works-grid">
+        {{ range $allWorks }}
+          {{ partial "artwork-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <defs>
+    <linearGradient id="mono-std" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C9196" />
+      <stop offset="55%" stop-color="#55595E" />
+      <stop offset="100%" stop-color="#2B2E32" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="24" r="14" fill="url(#mono-std)" />
+  <path d="M 48 43
+           L 16 43 A 6.5 6.5 0 0 0 16 56 L 45 56
+           L 45 126 A 6.5 6.5 0 0 0 58 126 L 58 88
+           L 62 88 L 62 126 A 6.5 6.5 0 0 0 75 126 L 75 56
+           L 104 56 A 6.5 6.5 0 0 0 104 43 L 72 43
+           Q 60 40 48 43 Z" fill="url(#mono-std)" />
+</svg>
