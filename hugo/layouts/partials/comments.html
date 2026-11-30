@@ -1,0 +1,26 @@
+{{ $giscus := .Site.Params.giscus }}
+{{ if and $giscus $giscus.repo_id $giscus.category_id }}
+  <section class="comments-section">
+    <div class="container">
+      <h2 class="comments-title">Comments</h2>
+      <div class="giscus"></div>
+    </div>
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="{{ $giscus.repo }}"
+      data-repo-id="{{ $giscus.repo_id }}"
+      data-category="{{ $giscus.category }}"
+      data-category-id="{{ $giscus.category_id }}"
+      data-mapping="{{ $giscus.mapping | default "pathname" }}"
+      data-strict="0"
+      data-reactions-enabled="{{ $giscus.reactions_enabled | default "1" }}"
+      data-emit-metadata="0"
+      data-input-position="{{ $giscus.input_position | default "bottom" }}"
+      data-theme="light"
+      data-lang="{{ $giscus.lang | default "zh-CN" }}"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+{{ end }}

@@ -6,6 +6,7 @@
   {{ end }}
   {{ $currentTitle := .Title }}
   {{ $works := .RegularPagesRecursive }}
+  {{ $allWorks := where .Site.RegularPages "Section" "works" }}
 
   <section class="works-section">
     <div class="container">
@@ -17,7 +18,10 @@
 
       <div class="section-toolbar">
         <div class="category-tabs" role="navigation" aria-label="Filter by category">
-          <a href="{{ "/" | relURL }}" class="category-tab">All</a>
+          <a href="{{ "/" | relURL }}" class="category-tab">
+            <span>All</span>
+            <span class="category-count tabular-nums">{{ len $allWorks }}</span>
+          </a>
           {{ range $categories }}
             <a
               href="{{ .RelPermalink }}"
@@ -32,6 +36,7 @@
                 loading="lazy"
               />
               <span>{{ .Title }}</span>
+              <span class="category-count tabular-nums">{{ len .RegularPages }}</span>
             </a>
           {{ end }}
         </div>

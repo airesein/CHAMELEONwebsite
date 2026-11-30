@@ -10,7 +10,10 @@
     <div class="container">
       <div class="section-toolbar">
         <div class="category-tabs" role="navigation" aria-label="Filter by category">
-          <a href="{{ "/" | relURL }}" class="category-tab is-active">All</a>
+          <a href="{{ "/" | relURL }}" class="category-tab is-active">
+            <span>All</span>
+            <span class="category-count tabular-nums">{{ len $allWorks }}</span>
+          </a>
           {{ range $categories }}
             <a href="{{ .RelPermalink }}" class="category-tab">
               <img
@@ -22,6 +25,7 @@
                 loading="lazy"
               />
               <span>{{ .Title }}</span>
+              <span class="category-count tabular-nums">{{ len .RegularPages }}</span>
             </a>
           {{ end }}
         </div>

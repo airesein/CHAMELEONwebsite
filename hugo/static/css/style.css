@@ -52,7 +52,7 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
@@ -208,6 +208,24 @@ button {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
+.category-count {
+  min-width: 18px;
+  padding: 2px 5px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.category-tab.is-active .category-count {
+  color: var(--text-secondary);
+}
+
 .toolbar-note {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -218,12 +236,24 @@ button {
 .works-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 960px) {
   .works-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .works-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -331,14 +361,14 @@ button {
 .card-thumbs {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 20px 4px;
+  gap: 6px;
+  padding: 10px 14px 2px;
   overflow-x: auto;
 }
 
 .thumb-btn {
-  width: 56px;
-  height: 40px;
+  width: 44px;
+  height: 32px;
   padding: 0;
   border-radius: 4px;
   overflow: hidden;
@@ -370,7 +400,7 @@ button {
 .thumb-count {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   white-space: nowrap;
   padding-left: 8px;
@@ -378,22 +408,22 @@ button {
 
 /* Card Body */
 .card-body {
-  padding: 20px 24px 24px;
+  padding: 16px 18px 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
 }
 
 .card-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 11px;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .card-meta .mono {
@@ -421,7 +451,7 @@ button {
 
 .card-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.35;
@@ -433,22 +463,22 @@ button {
 }
 
 .card-actions {
-  padding-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid #F4F4F5;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .detail-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 8px 0;
+  padding: 6px 0;
   white-space: nowrap;
   transition: color 0.15s ease;
 }
@@ -461,8 +491,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 16px;
+  gap: 6px;
+  padding: 8px 14px;
   font-size: 12px;
   font-weight: 500;
   color: #FFFFFF;
@@ -611,6 +641,24 @@ button {
   width: 100%;
   padding: 12px 20px;
   font-size: 14px;
+}
+
+/* Comments (giscus) */
+.comments-section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.comments-title {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.giscus {
+  width: 100%;
 }
 
 .plate-list {

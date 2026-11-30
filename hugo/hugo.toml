@@ -5,6 +5,16 @@ languageCode = "en-us"
 defaultContentLanguage = "en"
 title = "MECCHA CHAMELEON"
 
+[params.giscus]
+  repo = "airesein/CHAMELEONwebsite"
+  repo_id = "R_kgDOWBDIzw"
+  category = "General"
+  category_id = "DIC_kwDOWBDIz84DMS0K"
+  mapping = "pathname"
+  reactions_enabled = "1"
+  input_position = "bottom"
+  lang = "zh-CN"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
