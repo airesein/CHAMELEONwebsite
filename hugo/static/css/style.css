@@ -202,6 +202,16 @@ button {
   color: var(--text-primary);
 }
 
+.github-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.category-tab.github-tab {
+  color: var(--text-secondary);
+}
+
 .category-tab.is-active {
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -806,6 +816,12 @@ button {
   display: flex;
   align-items: center;
   gap: 24px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .footer-links a:hover {

@@ -44,20 +44,9 @@
             {{ end }}
           </div>
 
-          {{ if gt $plateCount 0 }}
-            {{ $firstPlate := index $plates 0 }}
-            <div class="detail-caption-bar">
-              <span data-caption>{{ $firstPlate.Name | path.Base | replaceRE "^\\d{3}_" "" }}</span>
-              <span class="mono tabular-nums" data-counter>
-                01 / {{ printf "%02d" $plateCount }}
-              </span>
-            </div>
-          {{ end }}
-
           {{ if gt $plateCount 1 }}
             <div class="detail-thumbs" role="tablist" aria-label="Preview images">
               {{ range $idx, $plate := $plates }}
-                {{ $cleanName := $plate.Name | path.Base | replaceRE "^\\d{3}_" "" }}
                 <button
                   type="button"
                   class="thumb-btn {{ if eq $idx 0 }}is-active{{ end }}"
@@ -66,9 +55,8 @@
                   aria-label="View image {{ add $idx 1 }}"
                   data-thumb-index="{{ $idx }}"
                   data-src="{{ $plate.RelPermalink }}"
-                  data-caption-text="{{ $cleanName }}"
                 >
-                  <img src="{{ $plate.RelPermalink }}" alt="{{ $cleanName }}" />
+                  <img src="{{ $plate.RelPermalink }}" alt="" />
                 </button>
               {{ end }}
             </div>
@@ -90,8 +78,6 @@
                 />
                 <span>{{ .Params.category }}</span>
               </a>
-              <span aria-hidden="true">·</span>
-              <span class="mono tabular-nums">{{ $plateCount }} {{ if eq $plateCount 1 }}image{{ else }}images{{ end }}</span>
             </div>
             <h1 class="detail-title">{{ .Title }}</h1>
           </div>

@@ -31,9 +31,6 @@
           <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <div class="slide-counter tabular-nums" data-counter>
-        01 / {{ printf "%02d" $plateCount }}
-      </div>
     {{ end }}
   </div>
 
@@ -55,7 +52,6 @@
           <img src="{{ $plate.RelPermalink }}" alt="{{ $cleanName }}" loading="lazy" />
         </button>
       {{ end }}
-      <span class="thumb-count tabular-nums">{{ $plateCount }} images</span>
     </div>
   {{ end }}
 
@@ -78,8 +74,6 @@
         <span class="mono">{{ path.Ext .Params.mcpaintName }}</span>
         <span aria-hidden="true">·</span>
         <span class="mono tabular-nums">{{ .Params.mcpaintSize }}</span>
-        <span aria-hidden="true">·</span>
-        <span class="mono tabular-nums">{{ $plateCount }} {{ if eq $plateCount 1 }}image{{ else }}images{{ end }}</span>
       </div>
 
       <h3 class="card-title">

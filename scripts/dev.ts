@@ -1,7 +1,7 @@
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
+import { runHugo } from './hugo.ts';
 import { syncWorks } from './sync-works.ts';
 
 const ROOT_DIR = process.cwd();
@@ -12,9 +12,7 @@ const PORT = 3000;
 
 function buildStaticSite(): void {
   const summary = syncWorks();
-  execSync(`hugo --source "${HUGO_DIR}" --destination "${DIST_DIR}" --cleanDestinationDir`, {
-    stdio: 'inherit',
-  });
+  runHugo(['--source', HUGO_DIR, '--destination', DIST_DIR, '--cleanDestinationDir']);
   console.log(
     `[hugo] Built pure static site -> dist/ (${summary.categories} categories, ${summary.works} works, ${summary.images} images)`
   );

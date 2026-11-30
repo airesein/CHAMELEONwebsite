@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx scripts/dev.ts",
-    "build": "tsx scripts/sync-works.ts && hugo --source hugo --destination ../dist --cleanDestinationDir",
+    "build": "tsx scripts/sync-works.ts && tsx scripts/hugo.ts --source hugo --destination ../dist --cleanDestinationDir",
     "preview": "tsx scripts/dev.ts",
     "sync": "tsx scripts/sync-works.ts",
     "clean": "rm -rf dist hugo/content/works",
