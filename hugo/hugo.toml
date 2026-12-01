@@ -6,7 +6,7 @@ defaultContentLanguage = "en"
 title = "MECCHA CHAMELEON"
 
 [params.giscus]
-  repo = "airesein/CHAMELEONwebsite"
+  repo = "airesein/MecchaChameleon-Skins"
   repo_id = "R_kgDOWBDIzw"
   category = "General"
   category_id = "DIC_kwDOWBDIz84DMS0K"
